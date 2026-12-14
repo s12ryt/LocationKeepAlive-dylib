@@ -30,3 +30,6 @@
 - [x] CI 重跑（run 49390247198）→ **GREEN：success**
 - [x] gh run download 下載 artifact 驗證：90080 bytes Mach-O ARM64 MH_DYLIB ✓
 - [x] tag v1.0.0 → CI 自動建 Release 附 dylib（永久下載點，artifact 90 天過期）
+  - 過程 2：tag run 49391526163 RED（HTTP 403）→ build.yml 加 permissions: contents: write（commit 68b881c）→ tag 重打
+  - 過程 3：重打的 tag run 因 macOS runner 容量不足被 infra 中止（15m 未獲 runner）→ gh run rerun → **綠燈**，Release v1.0.0 + LocationKeepAlive.dylib（90080 bytes）上線
+  - master 構建另兩次全綠（runs 49390247198、49391796801）

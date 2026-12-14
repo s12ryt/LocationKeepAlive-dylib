@@ -16,3 +16,7 @@
 | 2026-12-15 | 讀 | CI run 49388709159 失敗日誌（gh run view --log-failed） | RED：Makefile 只建 build/ 未建 build/core、build/shell 子目錄，clang 無法輸出 object |
 | 2026-12-15 | 寫 | Makefile 修正（commit ef63afd）：編譯規則內 @mkdir -p $(@D)；make test 補 mkdir -p build；取消注定失敗的排隊 run 49388799705 | CI run 49390247198 綠燈 |
 | 2026-12-15 | 讀/寫 | gh run download 下載 artifact 驗證 | LocationKeepAlive.dylib 90080 bytes、Mach-O 0xFEEDFACF、cputype 0x0100000C (ARM64)、filetype 0x6 (MH_DYLIB) ✓ |
+| 2026-12-15 | 寫 | .github/workflows/build.yml 加 permissions: contents: write（commit 68b881c） | tag run 49391526163 RED：HTTP 403 Resource not accessible by integration（新 repo GITHUB_TOKEN 預設 read-only，無法建 Release） |
+| 2026-12-15 | 寫 | tag v1.0.0 刪除重打（指向 68b881c） | 舊 tag 指向含缺陷 workflow 的 commit |
+| 2026-12-15 | 寫 | gh run rerun 49391810496 | 首次因 macOS runner 容量不足 15 分鐘未獲配給而失敗（infra 問題非程式問題）；rerun 後綠燈 |
+| 2026-12-15 | 讀 | releases API 驗證 | Release v1.0.0 附 LocationKeepAlive.dylib（90080 bytes）✓ https://github.com/s12ryt/LocationKeepAlive-dylib/releases/tag/v1.0.0 |
