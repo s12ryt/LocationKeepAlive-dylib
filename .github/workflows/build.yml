@@ -1,0 +1,42 @@
+# build.yml — LocationKeepAlive CI 自動構建
+#
+# 功能索引：
+#   - macOS runner 構建 arm64 tweak : jobs.build.steps（make）
+#   - artifact 上傳                  : upload-artifact（每次構建）
+#   - tag 發佈 Release               : refs/tags/v* 時 attach dylib
+#
+# 觸發：push 到 main/master、打 v* tag、或手動 workflow_dispatch。
+
+name: Build tweak
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build LocationKeepAlive.dylib
+        run: make
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LocationKeepAlive
+          path: build/LocationKeepAlive.dylib
+          if-no-files-found: error
+
+      - name: Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/LocationKeepAlive.dylib \
+            --title "LocationKeepAlive $GITHUB_REF_NAME" \
+            --generate-notes

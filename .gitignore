@@ -1,0 +1,18 @@
+# Build outputs
+build/
+dist/
+*.dylib
+*.o
+*.obj
+
+# Zig cache
+.zig-cache/
+zig-out/
+
+# Tooling
+.omo-v2/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
