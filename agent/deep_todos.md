@@ -18,4 +18,4 @@
 - [x] Makefile（arm64 + -Icore 修正 + codesign ad-hoc；移除無 recipe 的 sign 目標）
 - [x] .github/workflows/build.yml（push→artifact、tag v*→Release）
 - [x] README.md（官方文件確認：LC Tweaks 分頁導入、LC 自動重簽）
-- [ ] 全量回歸 + 完成報告
+- [x] 全量回歸（11/11 通過，commit 4021cb2）+ 完成報告
