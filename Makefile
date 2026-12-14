@@ -26,13 +26,12 @@ OBJS     := $(patsubst %.c,build/%.o,$(filter %.c,$(SRCS))) \
 
 all: $(TARGET)
 
-build:
-	mkdir -p build
-
-build/%.o: %.c | build
+build/%.o: %.c
+	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -std=c11 -c $< -o $@
 
-build/%.o: %.m | build
+build/%.o: %.m
+	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(TARGET): $(OBJS)
@@ -41,6 +40,7 @@ $(TARGET): $(OBJS)
 
 # 本機（macOS）單元測試：僅編譯 core/ 純 C 核心
 test:
+	@mkdir -p build
 	clang -std=c11 -Wall -Wextra -Werror -Icore core/LKAEngine.c tests/test_lka_engine.c -o build/test_lka_engine && ./build/test_lka_engine
 
 clean:
