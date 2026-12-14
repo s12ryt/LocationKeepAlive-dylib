@@ -11,3 +11,5 @@
 | 2026-12-15 | 安裝 | zig 0.17.1（winget） | 用於本機 TDD（zig cc 編譯純 C 核心） |
 | 2026-12-15 | 寫 | core/LKAEngine.c, shell/LKADriver.m, Makefile, build.yml, README.md, tests/ | GREEN 實作 + 構建交付物 |
 | 2026-12-15 | 讀 | livecontainer.github.io/docs/guides/tweaks.md | 確認導入方式（Tweaks 分頁）與 LC 自動重簽行為 |
+| 2026-12-15 | 寫 | GitHub repo s12ryt/LocationKeepAlive-dylib（github-mcp create_repository，public） | https://github.com/s12ryt/LocationKeepAlive-dylib |
+| 2026-12-15 | 寫 | git remote add origin + push -u origin master | 4 commits 推上遠端，CI「Build tweak」自動觸發（run 49388709159） |
