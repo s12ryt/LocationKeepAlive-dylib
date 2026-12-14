@@ -20,8 +20,13 @@
 - [x] README.md（官方文件確認：LC Tweaks 分頁導入、LC 自動重簽）
 - [x] 全量回歸（11/11 通過，commit 4021cb2）+ 完成報告
 
-## 輪次 3（2026-12-15）：發布 GitHub
+## 輪次 3（2026-12-15）：發布 GitHub（含 CI 修復）
 
 - [x] 建立遠端 repo s12ryt/LocationKeepAlive-dylib（public）
 - [x] git remote add origin + push -u origin master（4 commits）
-- [x] CI「Build tweak」push 觸發（run 49388709159），驗證 macOS 構建產出 LocationKeepAlive.dylib artifact
+- [x] CI「Build tweak」push 觸發（run 49388709159）→ **RED：failure**
+- [x] gh run view --log-failed 定位：Makefile 只 mkdir build/，object 輸出 build/core/、build/shell/ 子目錄不存在 → clang 'unable to open output file'
+- [x] 修復（commit ef63afd）：編譯規則加 @mkdir -p $(@D)、make test 補 mkdir -p build；取消排隊中的舊 run
+- [x] CI 重跑（run 49390247198）→ **GREEN：success**
+- [x] gh run download 下載 artifact 驗證：90080 bytes Mach-O ARM64 MH_DYLIB ✓
+- [x] tag v1.0.0 → CI 自動建 Release 附 dylib（永久下載點，artifact 90 天過期）
