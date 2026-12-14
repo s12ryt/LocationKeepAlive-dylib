@@ -13,7 +13,7 @@ CC       := clang
 MIN_IOS  := 15.0
 
 CFLAGS   := -arch arm64 -isysroot $(SDKROOT) -miphoneos-version-min=$(MIN_IOS) \
-            -Wall -Wextra -fobjc-arc -fvisibility=hidden
+            -Icore -Wall -Wextra -fobjc-arc -fvisibility=hidden
 LDFLAGS  := -arch arm64 -isysroot $(SDKROOT) -miphoneos-version-min=$(MIN_IOS) \
             -dynamiclib -framework CoreLocation -framework Foundation -framework UIKit \
             -install_name @rpath/LocationKeepAlive.dylib
@@ -22,7 +22,7 @@ SRCS     := core/LKAEngine.c shell/LKADriver.m
 OBJS     := $(patsubst %.c,build/%.o,$(filter %.c,$(SRCS))) \
             $(patsubst %.m,build/%.o,$(filter %.m,$(SRCS)))
 
-.PHONY: all clean test sign
+.PHONY: all clean test
 
 all: $(TARGET)
 
@@ -41,7 +41,7 @@ $(TARGET): $(OBJS)
 
 # 本機（macOS）單元測試：僅編譯 core/ 純 C 核心
 test:
-	clang -std=c11 -Wall -Wextra -Werror core/LKAEngine.c tests/test_lka_engine.c -o build/test_lka_engine && ./build/test_lka_engine
+	clang -std=c11 -Wall -Wextra -Werror -Icore core/LKAEngine.c tests/test_lka_engine.c -o build/test_lka_engine && ./build/test_lka_engine
 
 clean:
 	rm -rf build

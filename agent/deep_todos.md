@@ -8,14 +8,14 @@
 - [x] question 工具確認 4 項決策：GitHub Actions 構建 / 純保活不留資料 / 連續高精度 / 載入即生效
 - [x] 寫入 agent/question.md（AC-1..AC-4 驗收標準）
 
-## 輪次 2（2026-12-15）：實作
+## 輪次 2（2026-12-15）：實作（TDD）
 
-- [ ] agent 紀錄檔初始化 + git init
-- [ ] 安裝 zig（本機 TDD 環境）
-- [ ] RED：tests/test_lka_engine.c（預期編譯失敗/測試失敗）
-- [ ] GREEN：core/LKAEngine.c 通過全部測試
-- [ ] shell/LKADriver.m ObjC 接線層
-- [ ] Makefile（macOS arm64 + ad-hoc 簽名）
-- [ ] .github/workflows/build.yml
-- [ ] README.md
+- [x] agent 紀錄檔初始化 + git init（commit b932484）
+- [x] 安裝 zig 0.17.1（winget，zig cc 作為本機 C 編譯器）
+- [x] RED：tests/test_lka_engine.c（11 個測試）— 首跑發現 include 路徑問題補 -Icore；修正後 RED 原因=LKAEngine.c 不存在（編譯失敗）✓
+- [x] GREEN：core/LKAEngine.c — 首個真 bug 由測試抓出：create() 漏存 ops 指標（null deref panic）；修復後 11/11 通過
+- [x] shell/LKADriver.m ObjC 接線層（constructor + didFinishLaunching + CLLocationManager + 防禦性重啟）
+- [x] Makefile（arm64 + -Icore 修正 + codesign ad-hoc；移除無 recipe 的 sign 目標）
+- [x] .github/workflows/build.yml（push→artifact、tag v*→Release）
+- [x] README.md（官方文件確認：LC Tweaks 分頁導入、LC 自動重簽）
 - [ ] 全量回歸 + 完成報告

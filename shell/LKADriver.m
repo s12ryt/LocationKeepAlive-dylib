@@ -26,16 +26,19 @@ static BOOL g_first_fix_logged = NO;
 #pragma mark - LKAEngine ops 橋接
 
 static void ops_request(void *ctx) {
+    (void)ctx;
     NSLog(@"[LKA] requesting Always authorization");
     [g_manager requestAlwaysAuthorization];
 }
 
 static void ops_start(void *ctx) {
+    (void)ctx;
     NSLog(@"[LKA] startUpdatingLocation");
     [g_manager startUpdatingLocation];
 }
 
 static void ops_stop(void *ctx) {
+    (void)ctx;
     NSLog(@"[LKA] stopUpdatingLocation");
     [g_manager stopUpdatingLocation];
 }

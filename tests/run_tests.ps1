@@ -23,7 +23,7 @@ function Find-Zig {
 $zig = Find-Zig
 Write-Host "zig: $zig"
 
-& $zig cc -std=c11 -Wall -Wextra -Werror core/LKAEngine.c tests/test_lka_engine.c -o build/test_lka_engine.exe
+& $zig cc -std=c11 -Wall -Wextra -Werror -Icore core/LKAEngine.c tests/test_lka_engine.c -o build/test_lka_engine.exe
 if ($LASTEXITCODE -ne 0) { Write-Host "COMPILE FAILED (exit $LASTEXITCODE)"; exit $LASTEXITCODE }
 
 & (Resolve-Path build/test_lka_engine.exe)

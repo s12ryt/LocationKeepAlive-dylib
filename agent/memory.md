@@ -8,3 +8,6 @@
 | 2026-12-15 | 寫 | agent/question.md | 用戶 4 項決策 + TDD 驗收標準 AC-1..AC-4 |
 | 2026-12-15 | 寫 | agent/項目表.md, agent/memory.md, agent/deep_todos.md | 紀錄檔初始化 |
 | 2026-12-15 | 寫 | git init | 建立本地 repo（.gitignore 一併建立） |
+| 2026-12-15 | 安裝 | zig 0.17.1（winget） | 用於本機 TDD（zig cc 編譯純 C 核心） |
+| 2026-12-15 | 寫 | core/LKAEngine.c, shell/LKADriver.m, Makefile, build.yml, README.md, tests/ | GREEN 實作 + 構建交付物 |
+| 2026-12-15 | 讀 | livecontainer.github.io/docs/guides/tweaks.md | 確認導入方式（Tweaks 分頁）與 LC 自動重簽行為 |
